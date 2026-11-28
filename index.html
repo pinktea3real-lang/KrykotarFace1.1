@@ -1,96 +1,1123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141625">
-<title>KRYKOTAR STUDIO 1.1</title>
-<style>
-:root{color-scheme:dark;--bg:#0a0c17;--panel:#14182b;--panel2:#1b2037;--line:#292f49;--text:#eff1ff;--muted:#9ca6c4;--accent:#9878ff;--cyan:#43d9e6;--pink:#e98acb;--green:#64e5af;--red:#ff7898;font-family:system-ui,-apple-system,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#262044 0,transparent 38%),var(--bg);color:var(--text);font-size:13px;min-height:100dvh}button,input,select{font:inherit}button,select,input[type=number],input[type=text]{color:var(--text);background:#20253e;border:1px solid #343b59;border-radius:8px;padding:9px 11px;min-height:36px}button{cursor:pointer;touch-action:manipulation;white-space:nowrap}button:hover{border-color:#9b85ef}button:active{transform:translateY(1px)}button.active,.primary{background:#7355d7;border-color:#a08aff;color:white}button.danger{color:var(--red)}button.small{font-size:12px;min-height:30px;padding:5px 8px}.iconbtn{min-width:42px;font-size:17px;padding:6px 10px}input[type=range]{accent-color:var(--accent);width:100%;min-width:0}input[type=number]{width:76px}input[type=text]{min-width:0;width:100%}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);background:#121527e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.logo{height:42px;width:42px;border-radius:12px;background:linear-gradient(145deg,#a47bff,#4654bc 55%,#39d8df);display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 0 20px #8768f84a}.brand b{font-size:15px;letter-spacing:1.2px}.muted,small{color:var(--muted)}.tag{font-size:10px;letter-spacing:1px;color:var(--cyan)}.transport,.tools,.tabs,.inline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.transport label{font-size:11px;color:var(--muted)}.counter{font-family:monospace;color:var(--cyan);font-size:17px;min-width:75px;text-align:center}.layout{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr) minmax(230px,280px);gap:12px;padding:12px;max-width:1800px;margin:auto}.panel{background:linear-gradient(145deg,#171b30,#111526);border:1px solid var(--line);border-radius:13px;min-width:0;overflow:hidden}.pad{padding:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.head h2,h3{font-size:14px;margin:0;letter-spacing:.2px}.head .eyebrow{font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:1px}.track{margin:7px 8px;padding:9px;border:1px solid var(--line);border-left:3px solid var(--tc);border-radius:9px;background:#191e32;cursor:pointer}.track.sel{background:#29243f;border-color:#6c5aa4;border-left-color:var(--tc)}.tracktop{display:flex;align-items:center;gap:7px}.tracktop b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.trackbottom{display:flex;gap:5px;align-items:center;margin-top:7px}.trackbottom input{flex:1}.dot{height:9px;width:9px;background:var(--tc);border-radius:50%;flex:none}.tabs{padding:10px;border-bottom:1px solid var(--line)}.tabs button{flex:1}.toolbar{padding:11px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.scroller{overflow:auto;overscroll-behavior-x:contain;max-width:100%}.seq{display:grid;grid-template-columns:118px repeat(16,minmax(29px,1fr));gap:4px;min-width:660px;padding:12px}.seqname{display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.tick{text-align:center;font-size:10px;color:var(--muted);padding:4px 0}.step{min-height:39px;border-radius:6px;border:1px solid #343952;background:#252a43;padding:0;min-width:0}.step.beat{background:#33304b}.step.on{background:var(--tc);border-color:var(--tc);box-shadow:inset 0 0 0 2px #ffffff25}.step.playhead,.cell.playhead,.time.playhead{outline:2px solid #e8f8ff;outline-offset:-2px}.tip{color:var(--muted);font-size:12px;line-height:1.5;padding:12px 14px;border-top:1px solid var(--line)}.piano{display:grid;grid-template-columns:58px repeat(16,minmax(31px,1fr));gap:2px;min-width:610px;padding:10px;user-select:none}.keylabel{background:#dfe3f1;color:#1b2139;border-radius:3px;font-size:11px;font-weight:650;min-height:26px;display:flex;align-items:center;padding:0 7px;cursor:pointer}.keylabel.black{background:#383d55;color:#e5e7f5}.cell{min-height:26px;background:#20253c;border:1px solid #282e48;border-radius:3px;cursor:pointer;touch-action:manipulation}.cell.black{background:#191e31}.cell.beat{border-left-color:#665c8d}.cell.note{background:var(--tc);border-color:var(--tc);opacity:.9}.cell.cont{opacity:.55}.playlist{display:grid;grid-template-columns:110px repeat(16,minmax(49px,1fr));gap:4px;min-width:950px;padding:12px}.clip{min-height:50px;border:1px solid #343a53;background:#20243b;border-radius:6px;padding:3px;white-space:normal;font-size:10px;overflow:hidden}.clip.filled{background:#51488c;border-color:#8774d4;color:#fff}.clip.playhead{outline:2px solid var(--cyan)}.mixgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;padding:12px}.strip{padding:10px;border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:9px;background:#1b2035;min-width:0}.strip h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meter{height:6px;background:#0d1020;border-radius:8px;overflow:hidden;margin:9px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4eddb4,#9a81ff);transition:width .08s}.ctrl{margin:10px 0}.ctrl label{display:flex;justify-content:space-between;gap:4px;color:#b9c2dc;font-size:11px}.ctrl output{color:var(--cyan);font-variant-numeric:tabular-nums}.ctrl input{margin:5px 0 0}.section{padding:12px;border-bottom:1px solid var(--line)}.section:last-child{border:0}.section h3{color:#d6d9ff;font-size:12px;margin:0 0 9px}.section select{width:100%}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.wave{width:100%;height:58px;background:#0f1324;border:1px solid var(--line);border-radius:8px;margin-top:8px}.keys{display:flex;gap:2px;height:75px;padding:8px 12px}.keys button{flex:1;min-width:0;padding:0;border-radius:4px;background:#d7dceb;color:#1d253e;font-size:9px;align-content:end;padding-bottom:5px}.keys button.black{background:#393f58;color:#eee;height:75%}.keys button:active{background:#9b83ff}.foot{padding:9px 14px 16px;color:var(--muted);font-size:11px;max-width:1800px;margin:auto}.status{color:var(--cyan);min-height:20px}.hide{display:none!important}.modal{position:fixed;inset:0;z-index:20;background:#050711b0;display:grid;place-items:center;padding:16px}.modal>div{max-width:480px;width:100%;background:#1a1e33;border:1px solid #4a5273;border-radius:14px;padding:18px;box-shadow:0 20px 60px #0008}.modal p{line-height:1.55;color:var(--muted)}@media(max-width:1150px){.layout{grid-template-columns:205px minmax(0,1fr)}.right{grid-column:1/-1}.rightbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.rightbody .section{border-right:1px solid var(--line)}.top{position:static}}@media(max-width:650px){.layout{display:flex;flex-direction:column;padding:7px;gap:8px}.top{padding:10px;gap:8px}.brand{width:100%}.transport{width:100%;gap:5px}.tools{width:100%}.tools button{flex:1;padding:7px;font-size:11px}.trackslist{display:grid;grid-template-columns:1fr 1fr}.track{margin:4px}.left .tip{display:none}.left .head{padding:8px 11px}.rightbody{display:grid;grid-template-columns:1fr 1fr}.rightbody .section:first-child{grid-column:1/-1}.tabs button{padding:8px 5px;font-size:11px}.panel{border-radius:10px}.toolbar{padding:8px}.counter{min-width:56px;font-size:14px}.section{padding:9px}.twocol{grid-template-columns:1fr}.keylabel,.cell{min-height:29px}.seq{grid-template-columns:100px repeat(16,31px);min-width:670px}.foot{padding:8px}.rightbody .section:last-child{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>KRYKOTAR STUDIO</title>
 
-:root{--bg:#0c0d17;--panel:#171a2a;--accent:#b29aff;--bar-width:clamp(110px,15vw,225px);--track-width:clamp(84px,10vw,150px)}body{margin:0;overflow:hidden;background:#0d0e19}.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.mobiletop{display:flex;align-items:center;gap:5px;padding:5px 8px;background:#171a2b;border-bottom:1px solid #30334b;flex:none}.mobiletop button{min-height:38px;padding:7px 10px}.brandbutton{font-weight:900;letter-spacing:-1px;color:#e4d9ff;font-size:19px;background:#252039}.brandbutton span{color:#a386ff}.navtabs{display:flex;gap:4px;flex:1;overflow-x:auto}.navtabs button{background:transparent;border-color:transparent;font-weight:600;color:#bfc2d5}.navtabs button.active{color:#e9deff;background:#393150;border-color:#625084}.synthbutton{font-size:23px;color:#d9c9ff;width:45px;border-radius:50%}.songonly{display:none}body[data-tab=playlist] .songonly{display:block}#workspace{flex:1;min-height:0;overflow:auto;background:#0d0e19}.arrscroll{height:100%;overflow:auto;position:relative}.arrgrid{display:grid;grid-template-columns:var(--track-width) repeat(var(--bars),var(--bar-width));grid-template-rows:34px 42px;grid-auto-rows:64px;width:max-content;min-width:100%;gap:0}.arrcorner,.masterlabel,.arrlabel{position:sticky;left:0;z-index:2;background:#1b1e31;border:0;border-right:1px solid #46445c;border-bottom:1px solid #11131f;border-radius:0;color:#cfc7e5;display:flex;align-items:center;gap:5px;padding:8px}.arrcorner{font-weight:800;z-index:3;top:0}.ruler{position:sticky;top:0;z-index:1;border-left:1px solid #34354c;background:#141625;font-size:11px;color:#b9bad0;padding:3px 6px}.ruler i{position:absolute;bottom:0;left:0;right:0;height:11px;background:repeating-linear-gradient(90deg,#414357 0 1px,transparent 1px 12.5%)}.mastercell,.arrcell{border:0;border-left:1px solid #303248;border-bottom:1px solid #11131e;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#24273b calc(25% - 1px) 25%),#191c2e;border-radius:0;position:relative;padding:0}.arrcell{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#23263a calc(25% - 1px) 25%),#151827;min-width:0;white-space:nowrap;overflow:hidden;text-align:left}.arrcell:nth-child(even){background-color:#171a2a}.arrcell .cellplus{display:block;text-align:center;opacity:0;color:#8a80ae}.arrcell:hover .cellplus{opacity:1}.arrlabel{display:grid;grid-template-columns:15px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:1px 5px;text-align:left;border-left:3px solid var(--tc);padding:7px 5px}.arrlabel.selected{background:#342e4c}.arrlabel span{grid-row:1/3;color:var(--tc);font-size:15px}.arrlabel b{font-size:11px;overflow:hidden;text-overflow:ellipsis}.arrlabel small{font-size:9px}.hasclip{background:color-mix(in srgb,var(--tc) 25%,#17192a)!important;border:1px solid var(--tc);border-radius:5px;margin:3px;color:#fff;min-height:0}.hasclip>span{display:block;font-size:10px;padding:4px 5px;overflow:hidden;text-overflow:ellipsis}.mininotes{position:absolute;inset:18px 4px 4px}.mininotes i{position:absolute;height:3px;border-radius:1px;background:var(--tc)}.playhead{box-shadow:inset 2px 0 #d4c2ff!important}.addarea{display:flex;align-items:center;flex-direction:column;gap:8px;padding:22px 0 30px;color:#777b97;font-size:11px;position:sticky;left:0;width:100%}.addarea button{width:57px;height:57px;border-radius:50%;font-size:37px;font-weight:300;color:#191426;background:#e7ddff;border:0;box-shadow:0 0 24px #a78bfa20;padding:0}.transportbar{height:55px;display:flex;align-items:center;gap:6px;padding:5px 9px;background:#191b2e;border-top:1px solid #2f3049;flex:none}.transportbar button{background:transparent;border:1px solid transparent;font-size:17px;padding:4px 7px;min-width:30px}.transportcenter{margin:auto;display:flex;align-items:center;gap:10px}.transportcenter #play{width:43px;height:43px;border:1px solid #ac9edf;border-radius:50%;color:#e8ddff;font-size:19px}.transportcenter #mode{font-size:11px;border-color:#41415b}.bpmwrap{display:flex;flex-direction:column;align-items:center}.bpmwrap input{width:57px;text-align:center;background:transparent;border:0;padding:0;min-height:22px;font-size:17px;font-weight:700;appearance:textfield}.bpmwrap small{font-size:8px;letter-spacing:1px}.octaves{display:flex;align-items:center;gap:1px;font-size:11px}.octaves button{font-size:15px}#counter{font-size:11px;color:#a9a8bc;font-variant-numeric:tabular-nums}.keys{position:relative;display:block;padding:0;height:clamp(65px,14vh,120px);flex:none;overflow:hidden;background:#d9d9e6}.keys button{position:absolute;top:0;padding:0 0 4px;min-height:0;border:1px solid #202131;border-top:0;border-radius:0;display:flex;align-items:flex-end;justify-content:center;touch-action:none;font-size:10px}.keys .whitekey{height:100%;background:linear-gradient(#faf9ff,#dedeea);color:#55556b}.keys .blackkey{height:63%;z-index:2;background:linear-gradient(#171822,#080910);color:white;border:1px solid #080910;border-radius:0 0 3px 3px;box-shadow:0 2px 4px #0005}.keys .pressed{background:#b39aff!important}.noKeys .keys{display:none}#status{height:20px;background:#121423;color:#a7a8c4;padding:3px 9px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}.drawer{position:fixed;top:48px;bottom:20px;width:min(360px,90vw);z-index:8;background:#171a2c;box-shadow:0 0 30px #0009;overflow:auto;display:none}.leftdrawer{left:0}.rightdrawer{right:0}body[data-drawer=right] .rightdrawer,body[data-drawer=left] .leftdrawer{display:block}.drawer .head{position:sticky;top:0;background:#202338;z-index:2}.projectmenu{position:fixed;top:50px;left:5px;z-index:12;max-height:calc(100dvh - 60px);overflow:auto;width:min(310px,90vw);background:#202338;border:1px solid #4b4565;border-radius:10px;padding:8px;box-shadow:0 15px 45px #0009}.projectmenu>button{display:block;width:100%;text-align:left;margin:5px 0}.typegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.typegrid button{display:flex;flex-direction:column;align-items:center;gap:8px;white-space:normal;padding:12px}.typegrid strong{font-size:26px;color:#c2aaff}.blankeditor{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#a9a9c0}.modal>div{max-height:92dvh;overflow:auto}#patternbar{flex:none;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:4px 7px;gap:5px}#patternbar button,#patternbar select{min-height:30px;padding:5px 8px;font-size:11px}.piano{min-width:650px}.cell{min-height:22px}.scroller{overflow:auto}.mixgrid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}@media(max-width:550px){.mobiletop{padding:4px;gap:2px}.mobiletop button{padding:5px 7px;font-size:11px;min-height:35px}.mobiletop .brandbutton{font-size:15px}.mobiletop .synthbutton{font-size:18px;width:32px}.navtabs{gap:0}.transportcenter{gap:3px}.transportbar{gap:2px;padding:3px}.transportbar button{min-width:23px;padding:3px}.transportcenter #mode{font-size:10px}.octaves{gap:0}.octaves button{min-width:22px}.keys .whitekey{font-size:8px}.drawer{top:44px}#counter{display:none}.arrgrid{grid-auto-rows:62px}}
+<style>
+:root{
+--bg:#10111c;
+--panel:#191b2c;
+--line:#30334b;
+--accent:#a478ff;
+--blue:#658aff;
+--text:#eeeaff;
+}
+
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+overflow:hidden;
+}
+
+button,input,select{
+font:inherit;
+}
+
+button{
+background:#24263c;
+color:white;
+border:1px solid #353852;
+border-radius:8px;
+padding:10px 14px;
+cursor:pointer;
+}
+
+button:active{
+background:#8054d9;
+}
+
+header{
+height:48px;
+display:flex;
+align-items:center;
+gap:8px;
+padding:6px 12px;
+background:#181a2b;
+border-bottom:1px solid var(--line);
+}
+
+.logo{
+font-size:15px;
+font-weight:bold;
+letter-spacing:2px;
+color:var(--accent);
+flex:1;
+}
+
+#workspace{
+position:absolute;
+top:48px;
+bottom:155px;
+left:0;
+right:0;
+overflow:auto;
+}
+
+#timeline{
+display:flex;
+position:sticky;
+top:0;
+z-index:4;
+height:32px;
+background:#171827;
+}
+
+.track-label{
+width:130px;
+min-width:130px;
+padding:10px;
+background:#1c1e30;
+border-right:1px solid var(--line);
+}
+
+.measure{
+min-width:150px;
+border-left:1px solid var(--line);
+padding:6px;
+font-size:12px;
+color:#aaa7c1;
+}
+
+.track{
+display:flex;
+height:76px;
+border-bottom:1px solid var(--line);
+}
+
+.track-name{
+font-size:13px;
+cursor:pointer;
+}
+
+.track-grid{
+display:flex;
+position:relative;
+}
+
+.cell{
+width:150px;
+min-width:150px;
+border-right:1px solid #303248;
+background:repeating-linear-gradient(
+90deg,
+#181a2a 0px,
+#181a2a 36px,
+#292b40 37px,
+#181a2a 38px
+);
+padding:4px;
+}
+
+.clip{
+height:100%;
+background:linear-gradient(135deg,#7544c5,#4549a0);
+border:1px solid #a478ff;
+border-radius:6px;
+padding:7px;
+font-size:11px;
+overflow:hidden;
+cursor:pointer;
+}
+
+#addTrack{
+display:block;
+margin:30px auto;
+width:62px;
+height:62px;
+border-radius:50%;
+font-size:36px;
+padding:0;
+background:#eeebff;
+color:#171827;
+}
+
+#transport{
+position:absolute;
+bottom:100px;
+left:0;
+right:0;
+height:55px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+background:#191b2e;
+border-top:1px solid var(--line);
+}
+
+#play{
+width:44px;
+height:44px;
+border-radius:50%;
+font-size:19px;
+}
+
+#bpm{
+width:60px;
+color:white;
+background:#111321;
+border:1px solid var(--line);
+border-radius:5px;
+padding:8px;
+}
+
+#keyboard{
+position:absolute;
+bottom:0;
+height:100px;
+left:0;
+right:0;
+display:flex;
+background:white;
+overflow:hidden;
+}
+
+.white-key{
+position:relative;
+flex:1;
+min-width:0;
+background:#f5f3fa;
+color:#444;
+border-right:1px solid #777;
+display:flex;
+align-items:flex-end;
+justify-content:center;
+padding-bottom:8px;
+font-size:12px;
+touch-action:none;
+}
+
+.black-key{
+position:absolute;
+right:-31%;
+top:0;
+width:62%;
+height:62%;
+background:#090a10;
+border-radius:0 0 3px 3px;
+z-index:2;
+touch-action:none;
+}
+
+.white-key.active{
+background:#b09aff;
+}
+
+.black-key.active{
+background:#7951cf;
+}
+
+.panel{
+display:none;
+position:absolute;
+top:48px;
+bottom:155px;
+right:0;
+width:min(440px,100%);
+background:#191b2c;
+border-left:1px solid #454363;
+z-index:10;
+overflow:auto;
+padding:15px;
+box-shadow:-10px 0 30px #0005;
+}
+
+.panel.open{
+display:block;
+}
+
+.panel-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.section{
+background:#222439;
+border:1px solid #34364f;
+border-radius:10px;
+padding:12px;
+margin-bottom:12px;
+}
+
+.section h3{
+margin:0 0 12px;
+font-size:13px;
+color:#c7b2ff;
+}
+
+.control{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin:10px 0;
+font-size:12px;
+}
+
+input[type=range]{
+width:55%;
+accent-color:var(--accent);
+}
+
+select{
+background:#111321;
+color:white;
+border:1px solid #42445c;
+padding:8px;
+border-radius:5px;
+}
+
+#pianoRoll{
+display:none;
+position:absolute;
+top:48px;
+bottom:155px;
+left:0;
+right:0;
+background:#111321;
+z-index:8;
+overflow:auto;
+}
+
+.roll-row{
+display:flex;
+height:25px;
+}
+
+.note-label{
+width:55px;
+min-width:55px;
+background:#dedbe8;
+color:#222;
+border-bottom:1px solid #aaa;
+font-size:11px;
+padding:5px;
+}
+
+.note-cell{
+width:40px;
+min-width:40px;
+border-right:1px solid #363850;
+border-bottom:1px solid #292b40;
+background:#1c1e30;
+}
+
+.note-cell.on{
+background:#a478ff;
+border:1px solid #d5baff;
+border-radius:3px;
+}
+
+.note-cell.dark{
+background:#151624;
+}
+
+.note-cell.dark.on{
+background:#a478ff;
+}
+
+.roll-toolbar{
+position:sticky;
+top:0;
+z-index:3;
+display:flex;
+gap:8px;
+padding:8px;
+background:#25273b;
+}
+
+.mixer-channel{
+padding:12px;
+background:#25273b;
+margin-bottom:8px;
+border-radius:8px;
+}
+
+#playhead{
+position:absolute;
+width:2px;
+background:#c8aaff;
+top:32px;
+bottom:0;
+left:130px;
+pointer-events:none;
+z-index:5;
+display:none;
+box-shadow:0 0 8px #aa77ff;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#0009;
+z-index:30;
+align-items:center;
+justify-content:center;
+}
+
+.modal.open{
+display:flex;
+}
+
+.dialog{
+width:320px;
+max-width:95%;
+padding:20px;
+border-radius:16px;
+background:#222439;
+border:1px solid #49436a;
+}
+
+.dialog button{
+display:block;
+width:100%;
+margin-top:10px;
+}
+
+@media(max-width:600px){
+.logo{
+font-size:11px;
+letter-spacing:0;
+}
+header button{
+padding:8px;
+font-size:11px;
+}
+.track-label{
+width:100px;
+min-width:100px;
+}
+#transport{
+gap:5px;
+}
+#transport button{
+padding:8px;
+font-size:12px;
+}
+}
 </style>
 </head>
+
 <body>
-<div class="app">
-<header class="mobiletop">
-<button id="menu" class="brandbutton" aria-label="Меню проекта">K<span> / </span>S</button>
-<div id="tabs" class="navtabs">
-<button class="active" data-tab="playlist">Аранжировка</button>
-<button data-tab="seq">Шаги</button>
-<button data-tab="piano">Ноты</button>
-<button data-tab="mixer">Микшер</button>
-</div>
-<button id="moreBars" class="songonly">＋ такты</button>
-<button id="drawerSynth" class="synthbutton" title="Инструмент">♬</button>
+
+<header>
+<div class="logo">KRYKOTAR / STUDIO</div>
+<button onclick="closePanels()">Проект</button>
+<button onclick="openMixer()">Микшер</button>
+<button onclick="saveProject()">Сохранить</button>
+<button onclick="document.getElementById('loadFile').click()">Открыть</button>
+<input id="loadFile" type="file" accept=".json" hidden>
 </header>
-<div class="toolbar hide" id="patternbar">
-<button id="backSong">‹ Назад</button>
-<select id="patterns"></select>
-<button id="addPattern">＋</button>
-<button id="dupPattern">Копия</button>
-<button id="renamePattern">Имя</button>
-<button id="clearPattern">Очистить</button>
-<button id="clipDuplicate">Клип →</button>
-<button id="clipRemove">Удалить клип</button>
-</div>
-<main id="workspace"></main>
-<div id="workspaceTip" class="hide"></div>
-<div class="transportbar">
-<button id="drawerTracks" title="Дорожки">☷</button>
-<button id="keyboardToggle" title="Клавиатура">▥</button>
-<div class="transportcenter">
-<button id="stop" title="Стоп">■</button>
-<button id="play" title="Воспроизведение">▶</button>
-<label class="bpmwrap"><input id="bpm" type="number" min="30" max="300" value="140"><small>BPM</small></label>
-<button id="mode">Песня</button>
-<span id="counter">01:01</span>
-</div>
-<div class="octaves">
-<button id="octDown">−</button>
-<span id="octave">C3</span>
-<button id="octUp">＋</button>
-</div>
-</div>
-<div class="keys" id="keys"></div>
-<div id="status" role="status">Новый проект · без пресетов</div>
-</div>
-<aside class="drawer leftdrawer">
-<div class="head"><h2>Дорожки</h2><button id="addTrack">＋</button><button id="closeTracks">×</button></div>
+
+<div id="workspace">
+<div id="timeline"></div>
 <div id="tracks"></div>
-</aside>
-<aside class="drawer rightdrawer">
-<div class="head"><h2 id="instrumentTitle">Инструмент</h2><button id="deleteTrack">Удалить</button><button id="closeSynth">×</button></div>
-<div id="inspector"></div>
-</aside>
-<div id="menuPanel" class="projectmenu hide">
-<div class="head"><h2>KRYKOTAR STUDIO 1.1</h2><button id="closeMenu">×</button></div>
-<button id="newProject">Новый проект</button>
-<button id="save">Сохранить проект</button>
-<button id="load">Открыть проект</button>
-<button id="midi">MIDI</button>
-<button id="wav">Экспорт WAV</button>
-<button id="help">Помощь</button>
+<button id="addTrack" onclick="openModal()">+</button>
+<div id="playhead"></div>
 </div>
-<input accept=".json,application/json" hidden="" id="file" type="file"/>
-<input accept="audio/*,.wav,.mp3,.ogg,.flac" hidden="" id="sampleFile" type="file"/>
-<input accept=".mid,.midi,audio/midi" hidden="" id="midiFile" type="file"/>
-<div class="modal hide" id="modal">
-<div>
-<h2 id="modalTitle"></h2>
-<div id="modalBody"></div>
-<div class="inline" style="justify-content:flex-end;margin-top:15px"><button id="modalClose">Закрыть</button></div>
+
+<div id="pianoRoll">
+<div class="roll-toolbar">
+<button onclick="closePanels()">← Назад</button>
+<button onclick="clearNotes()">Очистить</button>
+<button onclick="openSynth()">Синтезатор</button>
+</div>
+<div id="rollGrid"></div>
+</div>
+
+<div id="synthPanel" class="panel">
+<div class="panel-title">
+<b>Синтезатор</b>
+<button onclick="closePanels()">✕</button>
+</div>
+<div id="synthControls"></div>
+</div>
+
+<div id="mixerPanel" class="panel">
+<div class="panel-title">
+<b>Микшер</b>
+<button onclick="closePanels()">✕</button>
+</div>
+<div id="mixerControls"></div>
+</div>
+
+<div id="transport">
+<button onclick="openMixer()">☷</button>
+<button onclick="stop()">|◀</button>
+<button id="play" onclick="togglePlay()">▶</button>
+<input id="bpm" type="number" value="140" min="30" max="300">
+<span style="font-size:11px">BPM</span>
+<button onclick="openSynth()">♫</button>
+<button onclick="exportWav()">WAV</button>
+</div>
+
+<div id="keyboard"></div>
+
+<div id="modal" class="modal">
+<div class="dialog">
+<h3>Добавить инструмент</h3>
+<button onclick="addInstrument('Синтезатор','synth')">Синтезатор</button>
+<button onclick="addInstrument('Сэмплер','sample')">Сэмплер</button>
+<button onclick="addInstrument('Ударные','drum')">Ударные</button>
+<button onclick="closeModal()">Отмена</button>
 </div>
 </div>
+
+<input type="file" id="sampleFile" accept="audio/*" hidden>
+
 <script>
-'use strict';
-const $=id=>document.getElementById(id), colors=['#9b82ff','#4bd8dd','#e18dce','#6ee0ad','#f1ad72','#78a9ff','#e9d479','#ef8394'];
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), uid=()=>Math.random().toString(36).slice(2,10), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const notesNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
-const noteName=n=>notesNames[n%12]+(Math.floor(n/12)-1), freq=n=>440*2**((n-69)/12);
-const types={synth:'Синтезатор',kick:'Генератор бочки',snare:'Генератор малого',hat:'Генератор хэта',sample:'Сэмплер'}, waves={sine:'Синус',triangle:'Треугольник',sawtooth:'Пила',square:'Квадрат'};
-function track(name,type,i){return {id:uid(),name,type,color:colors[i%colors.length],base:type==='synth'?60:36,vol:.72,pan:0,mute:false,solo:false,wave:'sine',wave2:'sine',mix:0,detune:0,attack:.01,decay:.18,sustain:.65,release:.15,cutoff:15000,q:.7,filter:'lowpass',delay:0,delayTime:.25,feedback:.28,reverb:0,drive:0,eqLow:0,eqMid:0,eqHigh:0,sample:null,sampleName:'',sampleRoot:60};}
-function initial(){let ts=[];let p={id:uid(),name:'Паттерн 1',notes:{}};return {version:1,bpm:140,mode:'song',tracks:ts,patterns:[p],selectedTrack:ts[0]?.id||null,selectedPattern:p.id,playlist:Array(16).fill(null),master:.8,comp:false};}
-let state=initial(), tab='playlist', octave=3, pianoOct=4, length=1, velocity=85, erase=false, saveTimer;
-let ctx=null, graph=null, playing=false, timer=null, nextTime=0, stepIndex=0, startedAt=0, visualQueue=[], visualStep=-1, visualBar=-1, visualTimer=null, sampleBuffers=new Map(), held=new Map(), renderBusy=false;
-const activeTrack=()=>state.tracks.find(t=>t.id===state.selectedTr
+let tracks=[];
+let selectedTrack=0;
+let selectedBar=0;
+let bars=16;
+let playing=false;
+let timer=null;
+let step=0;
+let audio=null;
+let master=null;
+let sampleTarget=null;
+
+const $=id=>document.getElementById(id);
+
+const defaults=()=>({
+wave:'sine',
+wave2:'triangle',
+mix:0,
+detune:0,
+octave:0,
+attack:0.01,
+decay:0.2,
+sustain:0.7,
+release:0.25,
+cutoff:18000,
+resonance:0.7,
+volume:0.6,
+pan:0,
+reverb:0,
+delay:0,
+delayTime:0.3,
+feedback:0.25,
+low:0,
+mid:0,
+high:0,
+compression:0,
+mute:false
+});
+
+function initAudio(){
+if(!audio){
+audio=new(window.AudioContext||window.webkitAudioContext)();
+master=audio.createGain();
+master.gain.value=0.7;
+master.connect(audio.destination);
+}
+audio.resume();
+return audio;
+}
+
+function openModal(){
+$('modal').classList.add('open');
+}
+
+function closeModal(){
+$('modal').classList.remove('open');
+}
+
+function addInstrument(name,type){
+tracks.push({
+name:name+' '+(tracks.length+1),
+type,
+settings:defaults(),
+clips:{},
+buffer:null
+});
+selectedTrack=tracks.length-1;
+closeModal();
+render();
+if(type==='sample'){
+sampleTarget=selectedTrack;
+$('sampleFile').click();
+}
+}
+
+$('sampleFile').onchange=async e=>{
+let file=e.target.files[0];
+if(!file)return;
+let ctx=initAudio();
+let buffer=await ctx.decodeAudioData(await file.arrayBuffer());
+if(tracks[sampleTarget]){
+tracks[sampleTarget].buffer=buffer;
+tracks[sampleTarget].name=file.name;
+}
+render();
+};
+
+function render(){
+$('timeline').innerHTML='<div class="track-label">Дорожки</div>'+
+Array.from({length:bars},(_,i)=>
+`<div class="measure">${i+1}</div>`).join('');
+
+$('tracks').innerHTML='';
+
+tracks.forEach((t,i)=>{
+let row=document.createElement('div');
+row.className='track';
+
+let label=document.createElement('div');
+label.className='track-label';
+label.innerHTML=`
+<div class="track-name"></div>
+<div style="display:flex;gap:4px;margin-top:6px">
+<button style="padding:4px 8px" data-action="mute">M</button>
+<button style="padding:4px 8px" data-action="settings">⚙</button>
+</div>`;
+
+label.querySelector('.track-name').textContent=t.name;
+
+label.querySelector('.track-name').onclick=()=>{
+selectedTrack=i;
+openSynth();
+};
+
+label.querySelector('[data-action=mute]').onclick=e=>{
+t.settings.mute=!t.settings.mute;
+e.target.style.background=t.settings.mute?'#a34b69':'';
+};
+
+label.querySelector('[data-action=settings]').onclick=()=>{
+selectedTrack=i;
+openSynth();
+};
+
+row.appendChild(label);
+
+let grid=document.createElement('div');
+grid.className='track-grid';
+
+for(let b=0;b<bars;b++){
+let cell=document.createElement('div');
+cell.className='cell';
+
+if(t.clips[b]){
+let clip=document.createElement('div');
+clip.className='clip';
+clip.textContent='Паттерн '+(b+1);
+
+let preview=document.createElement('div');
+preview.style.cssText='position:relative;height:34px;margin-top:5px';
+
+t.clips[b].forEach(n=>{
+let note=document.createElement('div');
+note.style.cssText=`
+position:absolute;
+left:${n.step/16*100}%;
+top:${(83-n.pitch)/48*100}%;
+width:${n.length/16*100}%;
+height:2px;
+background:#e1ceff;`;
+preview.appendChild(note);
+});
+
+clip.appendChild(preview);
+cell.appendChild(clip);
+}
+
+cell.onclick=()=>{
+selectedTrack=i;
+selectedBar=b;
+if(!t.clips[b])t.clips[b]=[];
+openRoll();
+};
+
+cell.oncontextmenu=e=>{
+e.preventDefault();
+delete t.clips[b];
+render();
+};
+
+grid.appendChild(cell);
+}
+
+row.appendChild(grid);
+$('tracks').appendChild(row);
+});
+}
+
+function closePanels(){
+$('pianoRoll').style.display='none';
+$('synthPanel').classList.remove('open');
+$('mixerPanel').classList.remove('open');
+render();
+}
+
+const noteNames=[
+'C','C#','D','D#','E','F',
+'F#','G','G#','A','A#','B'
+];
+
+function noteName(n){
+return noteNames[n%12]+(Math.floor(n/12)-1);
+}
+
+function openRoll(){
+closePanels();
+$('pianoRoll').style.display='block';
+renderRoll();
+}
+
+function renderRoll(){
+let grid=$('rollGrid');
+grid.innerHTML='';
+let t=tracks[selectedTrack];
+if(!t)return;
+let notes=t.clips[selectedBar]||[];
+
+for(let pitch=95;pitch>=36;pitch--){
+let row=document.createElement('div');
+row.className='roll-row';
+
+let label=document.createElement('div');
+label.className='note-label';
+label.textContent=noteName(pitch);
+row.appendChild(label);
+
+for(let s=0;s<16;s++){
+let cell=document.createElement('div');
+let active=notes.some(n=>n.pitch===pitch&&n.step===s);
+cell.className='note-cell'+
+(noteNames[pitch%12].includes('#')?' dark':'')+
+(active?' on':'');
+
+cell.onclick=()=>{
+let index=notes.findIndex(n=>n.pitch===pitch&&n.step===s);
+
+if(index>=0){
+notes.splice(index,1);
+}else{
+notes.push({
+pitch,
+step:s,
+length:1,
+velocity:0.8
+});
+previewNote(pitch);
+}
+t.clips[selectedBar]=notes;
+renderRoll();
+};
+
+row.appendChild(cell);
+}
+grid.appendChild(row);
+}
+}
+
+function clearNotes(){
+if(!tracks[selectedTrack])return;
+tracks[selectedTrack].clips[selectedBar]=[];
+renderRoll();
+}
+
+function slider(label,key,min,max,step){
+let s=tracks[selectedTrack].settings;
+return `
+<div class="control">
+<span>${label}</span>
+<input type="range" min="${min}" max="${max}"
+step="${step}" value="${s[key]}"
+oninput="updateSetting('${key}',this.value);this.nextElementSibling.textContent=this.value">
+<span>${s[key]}</span>
+</div>`;
+}
+
+function updateSetting(key,value){
+if(tracks[selectedTrack])
+tracks[selectedTrack].settings[key]=Number(value);
+}
+
+function waveSelect(key){
+let s=tracks[selectedTrack].settings;
+return `<select onchange="tracks[selectedTrack].settings['${key}']=this.value">
+${['sine','triangle','sawtooth','square'].map((w,i)=>
+`<option value="${w}" ${s[key]===w?'selected':''}>
+${['Синус','Треугольник','Пила','Квадрат'][i]}
+</option>`).join('')}
+</select>`;
+}
+
+function openSynth(){
+if(!tracks.length){
+openModal();
+return;
+}
+closePanels();
+$('synthPanel').classList.add('open');
+
+$('synthControls').innerHTML=`
+<div class="section">
+<h3>Осциллятор A</h3>
+${waveSelect('wave')}
+${slider('Октава','octave',-2,2,1)}
+</div>
+
+<div class="section">
+<h3>Осциллятор B</h3>
+${waveSelect('wave2')}
+${slider('Смешивание','mix',0,1,0.01)}
+${slider('Расстройка','detune',-100,100,1)}
+</div>
+
+<div class="section">
+<h3>Огибающая ADSR</h3>
+${slider('Атака','attack',0.001,2,0.001)}
+${slider('Спад','decay',0.01,2,0.01)}
+${slider('Поддержка','sustain',0,1,0.01)}
+${slider('Затухание','release',0.01,4,0.01)}
+</div>
+
+<div class="section">
+<h3>Фильтр</h3>
+${slider('Частота среза','cutoff',40,20000,10)}
+${slider('Резонанс','resonance',0.1,20,0.1)}
+</div>
+
+<div class="section">
+<h3>Пространственные эффекты</h3>
+${slider('Реверберация','reverb',0,1,0.01)}
+${slider('Эхо','delay',0,1,0.01)}
+${slider('Время эха','delayTime',0.05,1,0.01)}
+${slider('Повторения','feedback',0,0.8,0.01)}
+</div>
+
+<div class="section">
+<h3>Эквалайзер</h3>
+${slider('Низкие','low',-24,24,0.5)}
+${slider('Средние','mid',-24,24,0.5)}
+${slider('Высокие','high',-24,24,0.5)}
+</div>
+
+<div class="section">
+<h3>Выход</h3>
+${slider('Компрессия','compression',0,1,0.01)}
+${slider('Громкость','volume',0,1,0.01)}
+${slider('Панорама','pan',-1,1,0.01)}
+</div>
+
+<button onclick="sampleTarget=selectedTrack;$('sampleFile').click()">Загрузить сэмпл</button>
+`;
+}
+
+const impulseCache=new WeakMap();
+
+function impulse(ctx){
+if(impulseCache.has(ctx))
+return impulseCache.get(ctx);
+
+let length=ctx.sampleRate*2;
+let buffer=ctx.createBuffer(2,length,ctx.sampleRate);
+
+for(let c=0;c<2;c++){
+let data=buffer.getChannelData(c);
+for(let i=0;i<length;i++){
+data[i]=(Math.random()*2-1)*Math.pow(1-i/length,3);
+}
+}
+
+impulseCache.set(ctx,buffer);
+return buffer;
+}
+
+function makeChannel(ctx,t,destination){
+let s=t.settings;
+let input=ctx.createGain();
+let low=ctx.createBiquadFilter();
+let mid=ctx.createBiquadFilter();
+let high=ctx.createBiquadFilter();
+let comp=ctx.createDynamicsCompressor();
+let gain=ctx.createGain();
+let pan=ctx.createStereoPanner();
+
+low.type='lowshelf';
+low.frequency.value=200;
+low.gain.value=s.low;
+
+mid.type='peaking';
+mid.frequency.value=1000;
+mid.Q.value=1;
+mid.gain.value=s.mid;
+
+high.type='highshelf';
+high.frequency.value=5000;
+high.gain.value=s.high;
+
+comp.threshold.value=-s.compression*40;
+comp.ratio.value=1+s.compression*11;
+
+gain.gain.value=s.mute?0:s.volume;
+pan.pan.value=s.pan;
+
+input.connect(low);
+low.connect(mid);
+mid.connect(high);
+high.connect(comp);
+comp.connect(gain);
+gain.connect(pan);
+pan.connect(destination);
+
+if(s.reverb>0){
+let reverb=ctx.createConvolver();
+reverb.buffer=impulse(ctx);
+let wet=ctx.createGain();
+wet.gain.value=s.reverb*0.5;
+comp.connect(reverb);
+reverb.connect(wet);
+wet.connect(gain);
+}
+
+if(s.delay>0){
+let delay=ctx.createDelay(2);
+delay.delayTime.value=s.delayTime;
+
+let feedback=ctx.createGain();
+feedback.gain.value=s.feedback;
+
+let wet=ctx.createGain();
+wet.gain.value=s.delay;
+
+comp.connect(delay);
+delay.connect(feedback);
+feedback.connect(delay);
+delay.connect(wet);
+wet.connect(gain);
+}
+
+return input;
+}
+
+function playNote(ctx,t,pitch,time,duration,velocity,destination){
+if(t.settings.mute)return;
+
+let s=t.settings;
+let freq=440*Math.pow(2,(pitch-69+s.octave*12)/12);
+let envelope=ctx.createGain();
+
+let attack=Math.min(s.attack,duration*0.5);
+let decay=Math.min(s.decay,Math.max(0.001,duration-attack));
+
+envelope.gain.setValueAtTime(0,time);
+envelope.gain.linearRampToValueAtTime(velocity,time+attack);
+envelope.gain.linearRampToValueAtTime(
+velocity*s.sustain,time+attack+decay
+);
+envelope.gain.setValueAtTime(
+velocity*s.sustain,time+duration
+);
+envelope.gain.linearRampToValueAtTime(
+0,time+duration+s.release
+);
+
+let filter=ctx.createBiquadFilter();
+filter.type='lowpass';
+filter.frequency.value=s.cutoff;
+filter.Q.value=s.resonance;
+
+envelope.connect(filter);
+filter.connect(destination);
+
+if(t.buffer){
+let source=ctx.createBufferSource();
+source.buffer=t.buffer;
+source.playbackRate.value=Math.pow(2,(pitch-60)/12);
+source.connect(envelope);
+source.start(time);
+source.stop(time+duration+s.release);
+return;
+}
+
+if(t.type==='drum'){
+let osc=ctx.createOscillator();
+osc.type='sine';
+osc.frequency.setValueAtTime(150,time);
+osc.frequency.exponentialRampToValueAtTime(40,time+0.12);
+osc.connect(envelope);
+osc.start(time);
+osc.stop(time+0.2);
+return;
+}
+
+let osc1=ctx.createOscillator();
+let osc2=ctx.createOscillator();
+let g1=ctx.createGain();
+let g2=ctx.createGain();
+
+osc1.type=s.wave;
+osc2.type=s.wave2;
+osc1.frequency.value=freq;
+osc2.frequency.value=freq;
+osc2.detune.value=s.detune;
+
+g1.gain.value=1-s.mix;
+g2.gain.value=s.mix;
+
+osc1.connect(g1);
+osc2.connect(g2);
+g1.connect(envelope);
+g2.connect(envelope);
+
+osc1.start(time);
+osc2.start(time);
+
+let end=time+duration+s.release+0.01;
+osc1.stop(end);
+osc2.stop(end);
+}
+
+function previewNote(pitch){
+let ctx=initAudio();
+let t=tracks[selectedTrack]||{
+type:'synth',
+settings:defaults()
+};
+
+let channel=makeChannel(ctx,t,master);
+playNote(ctx,t,pitch,ctx.currentTime,0.3,0.7,channel);
+
+setTimeout(()=>{
+try{channel.disconnect()}catch(e){}
+},5000);
+}
+
+function getBpm(){
+return Math.max(30,Math.min(300,Number($('bpm').value)||140));
+}
+
+let activeChannels=[];
+let playbackBus=null;
+
+function togglePlay(){
+if(playing){
+stop();
+return;
+}
+
+let ctx=initAudio();
+playing=true;
+step=0;
+
+playbackBus=ctx.createGain();
+playbackBus.connect(master);
+
+activeChannels=tracks.map(t=>makeChannel(ctx,t,playbackBus));
+
+$('play').textContent='■';
+$('playhead').style.display='block';
+
+let nextTime=ctx.currentTime+0.06;
+
+function scheduler(){
+if(!playing)return;
+
+while(nextTime<ctx.currentTime+0.12){
+let duration=60/getBpm()/4;
+let bar=Math.floor(step/16);
+let localStep=step%16;
+
+tracks.forEach((t,i)=>{
+let notes=t.clips[bar]||[];
+
+notes.forEach(n=>{
+if(n.step===localStep&&activeChannels[i]){
+playNote(
+ctx,t,n.pitch,nextTime,
+duration*n.length,
+n.velocity,activeChannels[i]
+);
+}
+});
+});
+
+let labelWidth=window.innerWidth<=600?100:130;
+$('playhead').style.left=
+(labelWidth+step*150/16)+'px';
+
+step++;
+nextTime+=duration;
+
+let lastBar=Math.max(0,...tracks.flatMap(
+t=>Object.keys(t.clips).map(Number)
+));
+
+if(step>=(lastBar+1)*16)step=0;
+}
+}
+
+scheduler();
+timer=setInterval(scheduler,25);
+}
+
+function stop(){
+playing=false;
+clearInterval(timer);
+step=0;
+
+if(playbackBus){
+playbackBus.gain.setValueAtTime(0,audio.currentTime);
+playbackBus.disconnect();
+playbackBus=null;
+}
+
+activeChannels=[];
+$('play').textContent='▶';
+$('playhead').style.display='none';
+}
+
+function openMixer(){
+closePanels();
+$('mixerPanel').classList.add('open');
+
+$('mixerControls').innerHTML=`
+<div class="section">
+<h3>Мастер</h3>
+<input type="range" min="0" max="1" step="0.01"
+value="${master?master.gain.value:0.7}"
+oninput="initAudio();master.gain.value=this.value">
+</div>`;
+
+tracks.forEach((t,i)=>{
+let div=document.createElement('div');
+div.className='mixer-channel';
+
+let title=document.createElement('b');
+title.textContent=t.name;
+div.appendChild(title);
+
+let controls=document.createElement('div');
+
+controls.innerHTML=`
+<div class="control">
+Громкость
+<input type="range" min="0" max="1" step="0.01"
+value="${t.settings.volume}"
+onin
